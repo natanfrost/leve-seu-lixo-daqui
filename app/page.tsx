@@ -66,6 +66,7 @@ export default function Home() {
               label="Imagem da orla"
               hint="Faixa de areia, banhistas ou sinalização"
               alternate
+              src="/images/praia-central.webp"
             />
           </div>
         </section>
