@@ -1,12 +1,27 @@
+"use client";
+
+import { sendGAEvent } from "@next/third-parties/google";
+
 type SocialMidiaProps = {
   spotifyUrl: string;
   instagramUrl: string;
+  bandName: string;
 };
 
 export default function SocialMidia({
   spotifyUrl,
   instagramUrl,
+  bandName,
 }: SocialMidiaProps) {
+  function trackSocialClick(platform: "spotify" | "instagram") {
+    if (!process.env.NEXT_PUBLIC_GA_ID) return;
+
+    sendGAEvent("event", "social_media_click", {
+      platform,
+      band_name: bandName,
+    });
+  }
+
   return (
     <nav className="band-social-links" aria-label="Redes sociais da banda">
       <a
@@ -14,6 +29,7 @@ export default function SocialMidia({
         href={spotifyUrl}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackSocialClick("spotify")}
       >
         <svg
           viewBox="0 0 24 24"
@@ -34,6 +50,7 @@ export default function SocialMidia({
         href={instagramUrl}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackSocialClick("instagram")}
       >
         <svg
           viewBox="0 0 24 24"

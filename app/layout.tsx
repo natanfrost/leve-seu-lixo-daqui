@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Archivo, Newsreader } from "next/font/google";
 import "./globals.css";
+
+const gaMeasurementId = process.env.NEXT_PUBLIC_GA_ID;
 
 const display = Archivo({
   subsets: ["latin"],
@@ -45,6 +48,7 @@ export default function RootLayout({
       <body>
         {children}
         <Analytics />
+        {gaMeasurementId ? <GoogleAnalytics gaId={gaMeasurementId} /> : null}
       </body>
     </html>
   );

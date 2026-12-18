@@ -93,7 +93,8 @@ export default function Home() {
                   />
                   <h3>Banda Djambi</h3>
                   <p>Autora da composição original da música tema da campanha “Leve Seu Lixo Daqui”.</p>
-                  <SocialMidia 
+                  <SocialMidia
+                    bandName="Djambi"
                     spotifyUrl="https://open.spotify.com/artist/2kCXmPu84qjZ3XBSqDqWrU"
                     instagramUrl="https://www.instagram.com/djambioficial/"
                   />
@@ -109,7 +110,8 @@ export default function Home() {
                   />
                   <h3>Banda Happy Family (Garopaba – SC)</h3>
                   <p>Responsável pela regravação em versão rock e mobilização cultural em Garopaba.</p>
-                  <SocialMidia 
+                  <SocialMidia
+                    bandName="Happy Family"
                     spotifyUrl="https://open.spotify.com/artist/0HJ5KZQ0OMNpnIyzLveyDY"
                     instagramUrl="https://www.instagram.com/happyfamily_punkrock/"
                   />
