@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import ImagePlaceholder from "@/components/ImagePlaceholder";
 import SponsorForm from "@/components/SponsorForm";
 import { EVENTS, SHIRT_ROWS, SITE, TIERS } from "@/lib/content";
+import SocialMidia from "@/components/SocialMidia";
 
 export default function Home() {
   return (
@@ -85,9 +86,17 @@ export default function Home() {
               <article className="band-card">
                 <header>Composição original</header>
                 <div className="band-body">
-                  <ImagePlaceholder label="Logo Djambi" hint="Salve em /public/images/djambi.png" ratio="16 / 10" />
+                  <ImagePlaceholder 
+                    label="Logo Djambi" 
+                    hint="Salve em /public/images/djambi.png" 
+                    src="/images/djambi.jpeg"
+                  />
                   <h3>Banda Djambi</h3>
                   <p>Autora da composição original da música tema da campanha “Leve Seu Lixo Daqui”.</p>
+                  <SocialMidia 
+                    spotifyUrl="https://open.spotify.com/artist/2kCXmPu84qjZ3XBSqDqWrU"
+                    instagramUrl="https://www.instagram.com/djambioficial/"
+                  />
                 </div>
               </article>
               <article className="band-card">
@@ -95,12 +104,15 @@ export default function Home() {
                 <div className="band-body">
                   <ImagePlaceholder
                     label="Logo Happy Family"
-                    hint="Salve em /public/images/happy-family.png"
-                    ratio="16 / 10"
                     alternate
+                    src="/images/happy-family.png"
                   />
                   <h3>Banda Happy Family (Garopaba – SC)</h3>
                   <p>Responsável pela regravação em versão rock e mobilização cultural em Garopaba.</p>
+                  <SocialMidia 
+                    spotifyUrl="https://open.spotify.com/artist/0HJ5KZQ0OMNpnIyzLveyDY"
+                    instagramUrl="https://www.instagram.com/happyfamily_punkrock/"
+                  />
                 </div>
               </article>
             </div>
