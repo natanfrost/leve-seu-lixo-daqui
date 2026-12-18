@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { NAV, SITE } from "@/lib/content";
+import Image from "next/image";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -9,9 +10,19 @@ export default function Header() {
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <a href="#topo" className="brand">
-          {SITE.name}
-        </a>
+        <div className="brand-title">
+          <Image
+            src="/images/logo-wave.png"
+            alt="Logo Leve Seu Lixo Daqui"
+            width={30}
+            height={18}
+            className="brand-logo"
+            priority
+          />
+          <a href="#topo" className="brand" aria-label={SITE.name}>
+            <span className="brand-text">{SITE.name}</span>
+          </a>
+        </div>
         <nav className="nav-desktop" aria-label="Principal">
           {NAV.map((item) => (
             <a key={item.href} href={item.href}>
