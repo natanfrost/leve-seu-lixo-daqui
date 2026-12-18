@@ -37,6 +37,7 @@ export default function Home() {
               label="Foto principal"
               hint="Praia de Garopaba, voluntários ou mutirão"
               ratio="4 / 5"
+              src="/images/morro-indio.jpeg"
             />
           </div>
         </section>
