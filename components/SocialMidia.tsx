@@ -17,8 +17,7 @@ export default function SocialMidia({
     if (!process.env.NEXT_PUBLIC_GA_ID) return;
 
     sendGAEvent("event", "social_media_click", {
-      platform,
-      band_name: bandName,
+      band_platform: `${bandName}, ${platform}`,
     });
   }
 
