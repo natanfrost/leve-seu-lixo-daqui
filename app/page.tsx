@@ -3,10 +3,16 @@ import Footer from "@/components/Footer";
 import ImagePlaceholder from "@/components/ImagePlaceholder";
 import SponsorForm from "@/components/SponsorForm";
 import RevealSection from "@/components/RevealSection";
+import MusicPlayer from "@/components/MusicPlayer";
 import { EVENTS, SHIRT_ROWS, SITE, TIERS } from "@/lib/content";
 import SocialMidia from "@/components/SocialMidia";
+import { enableMusic } from "@/flags";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
+export default async function Home() {
+  const musicEnabled = await enableMusic();
   return (
     <>
       <Header />
@@ -216,6 +222,7 @@ export default function Home() {
         </RevealSection>
       </main>
       <Footer />
+      {musicEnabled ? <MusicPlayer /> : null}
     </>
   );
 }

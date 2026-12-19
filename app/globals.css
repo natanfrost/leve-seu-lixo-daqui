@@ -688,6 +688,42 @@ a {
   opacity: 0.8;
 }
 
+.music-player {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  color: var(--paper-light);
+  background: var(--ink);
+  box-shadow: 0 8px 24px rgba(22, 32, 43, 0.28);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.music-player:hover {
+  background: var(--teal-dark);
+  transform: translateY(-2px);
+}
+
+.music-player:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.music-player svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
 /* ---------- Desktop ---------- */
 @media (min-width: 760px) {
   .section {
