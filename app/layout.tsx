@@ -45,6 +45,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt-BR" className={`${display.variable} ${body.variable}`}>
+      <head>
+        {/* Sem JavaScript, o conteúdo das seções deve aparecer normalmente */}
+        <noscript>
+          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+      </head>
       <body>
         {children}
         <Analytics />
