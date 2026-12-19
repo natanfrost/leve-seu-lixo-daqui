@@ -186,7 +186,9 @@ export default async function Home() {
             <ImagePlaceholder
               label="Mockup da camiseta"
               hint="Frente e costas. Layout ilustrativo"
-              ratio="1 / 1"
+              ratio="3 / 2"
+              src="/images/t-shirt.png"
+              zoomOnHover
             />
           </div>
         </RevealSection>
