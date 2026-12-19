@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ImagePlaceholder from "@/components/ImagePlaceholder";
 import SponsorForm from "@/components/SponsorForm";
+import RevealSection from "@/components/RevealSection";
 import { EVENTS, SHIRT_ROWS, SITE, TIERS } from "@/lib/content";
 import SocialMidia from "@/components/SocialMidia";
 
@@ -11,7 +12,7 @@ export default function Home() {
       <Header />
       <main id="topo">
         {/* HERO */}
-        <section className="hero">
+        <RevealSection className="hero" direction="right">
           <div className="container hero-grid">
             <div>
               <p className="eyebrow">{SITE.eyebrow}</p>
@@ -40,10 +41,10 @@ export default function Home() {
               src="/images/morro-indio.jpeg"
             />
           </div>
-        </section>
+        </RevealSection>
 
         {/* 01 CONTEXTO */}
-        <section id="contexto" className="section">
+        <RevealSection id="contexto" className="section" direction="left">
           <div className="container split">
             <div>
               <p className="eyebrow">
@@ -69,10 +70,10 @@ export default function Home() {
               src="/images/praia-central.webp"
             />
           </div>
-        </section>
+        </RevealSection>
 
         {/* 02 TRILHA SONORA */}
-        <section id="trilha" className="section">
+        <RevealSection id="trilha" className="section" direction="right">
           <div className="container">
             <p className="eyebrow">
               <span className="section-num">02</span> · Trilha sonora oficial
@@ -121,10 +122,10 @@ export default function Home() {
               </article>
             </div>
           </div>
-        </section>
+        </RevealSection>
 
         {/* 03 PROGRAMAÇÃO */}
-        <section id="programacao" className="section">
+        <RevealSection id="programacao" className="section" direction="left">
           <div className="container">
             <p className="eyebrow">
               <span className="section-num">03</span> · Programação oficial
@@ -153,10 +154,10 @@ export default function Home() {
               ))}
             </div>
           </div>
-        </section>
+        </RevealSection>
 
         {/* 04 CAMISETA */}
-        <section id="camiseta" className="section">
+        <RevealSection id="camiseta" className="section" direction="right">
           <div className="container split reverse">
             <div>
               <p className="eyebrow">
@@ -182,10 +183,10 @@ export default function Home() {
               ratio="1 / 1"
             />
           </div>
-        </section>
+        </RevealSection>
 
         {/* 05 APOIE */}
-        <section id="apoie" className="section">
+        <RevealSection id="apoie" className="section" direction="left">
           <div className="container">
             <p className="eyebrow">
               <span className="section-num">05</span> · Captação de recursos — empresas locais
@@ -212,7 +213,7 @@ export default function Home() {
 
             <SponsorForm />
           </div>
-        </section>
+        </RevealSection>
       </main>
       <Footer />
     </>

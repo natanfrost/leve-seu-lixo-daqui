@@ -21,10 +21,15 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 72px;
+  width: 100%;
+  max-width: 100%;
 }
 
 body {
   margin: 0;
+  padding-top: 64px;
+  width: 100%;
+  max-width: 100%;
   color: var(--ink);
   background-color: var(--paper);
   font-family: var(--font-body), Georgia, serif;
@@ -62,6 +67,12 @@ header,
 footer {
   position: relative;
   z-index: 1;
+  width: 100%;
+  max-width: 100%;
+}
+
+main {
+  overflow-x: clip;
 }
 
 /* ---------- Tipografia ---------- */
@@ -104,6 +115,25 @@ a {
 
 .section + .section {
   border-top: 1px solid var(--line);
+}
+
+.reveal {
+  opacity: 0;
+  transition: opacity 900ms ease, transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-from-right {
+  transform: translateX(72px);
+}
+
+.reveal-from-left {
+  transform: translateX(-72px);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 .section-title {
@@ -163,8 +193,10 @@ a {
 
 /* ---------- Header ---------- */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 50;
   background: rgba(217, 207, 186, 0.9);
   backdrop-filter: blur(6px);
@@ -724,6 +756,11 @@ a {
     scroll-behavior: auto;
   }
   .btn {
+    transition: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
     transition: none;
   }
 }
