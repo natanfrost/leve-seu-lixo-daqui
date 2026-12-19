@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 
 type Props = {
   label: string;
@@ -24,15 +24,6 @@ export default function ImagePlaceholder({
 }: Props) {
   const [previewPosition, setPreviewPosition] = useState({ left: 0, top: 0 });
   const [showPreview, setShowPreview] = useState(false);
-  const [previewScale, setPreviewScale] = useState(1);
-  const pinchDistance = useRef<number | null>(null);
-  const pinchStartScale = useRef(1);
-
-  const touchDistance = (touches: React.TouchList) =>
-    Math.hypot(
-      touches[0].clientX - touches[1].clientX,
-      touches[0].clientY - touches[1].clientY,
-    );
 
   const positionPreview = (target: HTMLDivElement) => {
     if (!zoomOnHover) return;
@@ -75,7 +66,6 @@ export default function ImagePlaceholder({
           onMouseLeave={() => setShowPreview(false)}
           onClick={() => {
             if (zoomOnHover && src) {
-              setPreviewScale(1);
               setShowPreview((visible) => !visible);
             }
           }}
@@ -106,7 +96,6 @@ export default function ImagePlaceholder({
             type="button"
             className="image-hover-preview-close"
             onClick={() => {
-              setPreviewScale(1);
               setShowPreview(false);
             }}
             aria-label="Fechar prévia"
@@ -114,31 +103,9 @@ export default function ImagePlaceholder({
             ×
           </button>
           <div className="image-hover-preview-label">{label}</div>
-          <div
-            className="image-hover-preview-body"
-            onTouchStart={(event) => {
-              if (event.touches.length === 2) {
-                pinchDistance.current = touchDistance(event.touches);
-                pinchStartScale.current = previewScale;
-              }
-            }}
-            onTouchMove={(event) => {
-              if (event.touches.length !== 2 || pinchDistance.current === null) return;
-              event.preventDefault();
-              const distance = touchDistance(event.touches);
-              const nextScale = pinchStartScale.current * (distance / pinchDistance.current);
-              setPreviewScale(Math.max(1, Math.min(4, nextScale)));
-            }}
-            onTouchEnd={() => {
-              pinchDistance.current = null;
-            }}
-          >
+          <div className="image-hover-preview-body">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={src}
-              alt=""
-              style={{ transform: `scale(${previewScale})` }}
-            />
+            <img src={src} alt="" />
           </div>
         </div>
       )}
