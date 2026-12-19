@@ -14,16 +14,20 @@ export default function MusicPlayer() {
     audio.volume = 0.35;
     audio.muted = false;
 
+    const syncPlaybackState = () => {
+      setIsPlaying(!audio.paused && !audio.muted);
+    };
+
     const play = () => {
       void audio
         .play()
-        .then(() => setIsPlaying(true))
+        .then(syncPlaybackState)
         .catch(() => {
           audio.muted = true;
           void audio
             .play()
-            .then(() => setIsPlaying(true))
-            .catch(() => setIsPlaying(false));
+            .then(syncPlaybackState)
+            .catch(syncPlaybackState);
         });
     };
 
@@ -49,11 +53,17 @@ export default function MusicPlayer() {
       audio.addEventListener("canplay", playWhenReady, { once: true });
     }
 
+    audio.addEventListener("play", syncPlaybackState);
+    audio.addEventListener("pause", syncPlaybackState);
+    audio.addEventListener("volumechange", syncPlaybackState);
     document.addEventListener("pointerdown", unlock, { once: true });
     document.addEventListener("keydown", unlock, { once: true });
 
     return () => {
       audio.removeEventListener("canplay", playWhenReady);
+      audio.removeEventListener("play", syncPlaybackState);
+      audio.removeEventListener("pause", syncPlaybackState);
+      audio.removeEventListener("volumechange", syncPlaybackState);
       document.removeEventListener("pointerdown", unlock);
       document.removeEventListener("keydown", unlock);
       audio.pause();
@@ -73,7 +83,7 @@ export default function MusicPlayer() {
     audio.muted = false;
     void audio
       .play()
-      .then(() => setIsPlaying(true))
+      .then(() => setIsPlaying(!audio.muted))
       .catch(() => setIsPlaying(false));
   };
 
