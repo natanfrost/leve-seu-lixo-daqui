@@ -406,64 +406,129 @@ a {
 }
 .band-social-links {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  width: min(100%, 360px);
-  gap: 10px;
-  margin: 18px auto 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
+  margin: 18px 0 0;
   padding-top: 16px;
   border-top: 1px solid var(--line);
+  container-type: inline-size;
 }
 .band-social-link {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
-  width: 100%;
+  gap: 10px;
   min-width: 0;
-  min-height: 40px;
-  padding: 8px 6px;
-  color: var(--ink-soft);
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  min-height: 52px;
+  padding: 9px 16px 9px 9px;
+  color: var(--paper-light);
+  background: var(--ink);
+  border-radius: 14px;
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: 0.75rem;
+  font-size: 0.9rem;
   font-weight: 700;
+  line-height: 1.15;
+  text-align: left;
   text-decoration: none;
-  white-space: nowrap;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: background 0.18s ease, transform 0.18s ease;
 }
 .band-social-link:hover {
-  color: var(--paper-light);
   background: var(--teal-dark);
-  border-color: var(--teal-dark);
+  transform: translateY(-2px);
 }
 .band-social-link:focus-visible {
   outline: 3px solid var(--teal);
   outline-offset: 3px;
 }
-.band-social-link svg {
+.band-social-icon {
   flex: 0 0 auto;
-  width: 20px;
-  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: #fff;
+  transition: transform 0.18s ease;
+}
+.band-social-link:hover .band-social-icon {
+  transform: scale(1.08);
+}
+.band-social-icon--spotify {
+  background: #1db954;
+  color: #06260f;
+}
+.band-social-icon--instagram {
+  background: linear-gradient(45deg, #f9a03f, #e4405f 50%, #8a3ab9);
+}
+.band-social-icon svg,
+.band-social-arrow {
+  fill: none;
   stroke: currentColor;
-  stroke-width: 1.7;
+  stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+.band-social-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.band-social-icon--spotify svg {
+  width: 18px;
+  height: 18px;
 }
 .band-social-dot {
   fill: currentColor;
   stroke: none;
 }
-@media (max-width: 360px) {
-  .band-social-link {
-    gap: 5px;
-    padding-inline: 4px;
-    font-size: 0.68rem;
+.band-social-label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.band-social-arrow {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  transition: transform 0.18s ease;
+}
+.band-social-link:hover .band-social-arrow {
+  transform: translateX(4px);
+}
+
+/* Desktop: botões lado a lado; no celular ficam um embaixo do outro */
+@media (min-width: 760px) {
+  .band-social-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .band-social-link svg {
-    width: 18px;
-    height: 18px;
+  /* Cartão estreito: some a seta para o texto caber */
+  @container (max-width: 470px) {
+    .band-social-link {
+      font-size: 0.85rem;
+      padding-right: 12px;
+    }
+    .band-social-arrow {
+      display: none;
+    }
+  }
+  /* Cartão muito estreito: ícone menor e texto pode quebrar em 2 linhas */
+  @container (max-width: 340px) {
+    .band-social-link {
+      gap: 8px;
+      font-size: 0.8rem;
+      padding: 8px 10px 8px 8px;
+    }
+    .band-social-icon {
+      width: 28px;
+      height: 28px;
+    }
+    .band-social-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+    .band-social-icon--spotify svg {
+      width: 15px;
+      height: 15px;
+    }
   }
 }
 
@@ -791,7 +856,10 @@ a {
   html {
     scroll-behavior: auto;
   }
-  .btn {
+  .btn,
+  .band-social-link,
+  .band-social-icon,
+  .band-social-arrow {
     transition: none;
   }
   .reveal {
