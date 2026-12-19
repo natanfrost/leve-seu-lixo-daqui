@@ -64,29 +64,36 @@ export default function MusicPlayer() {
     const audio = audioRef.current;
     if (!audio) return;
 
-    if (audio.paused) {
-      audio.muted = false;
-      void audio
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false));
-    } else if (audio.muted) {
-      audio.muted = false;
-    } else {
+    if (!audio.paused && !audio.muted) {
       audio.pause();
       setIsPlaying(false);
+      return;
     }
+
+    audio.muted = false;
+    void audio
+      .play()
+      .then(() => setIsPlaying(true))
+      .catch(() => setIsPlaying(false));
   };
 
   return (
     <>
       <audio
         ref={audioRef}
-        src="/audio/leve-seu-lixo-daqui.mpeg"
         preload="auto"
         autoPlay
         playsInline
-      />
+      >
+        <source
+          src="/audio/leve-seu-lixo-daqui.mp3"
+          type="audio/mpeg"
+        />
+        <source
+          src="/audio/leve-seu-lixo-daqui.mpeg"
+          type="audio/mpeg"
+        />
+      </audio>
       <button
         type="button"
         className="music-player"
