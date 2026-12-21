@@ -34,9 +34,6 @@ export default function Footer() {
                   <a href={n.href}>{n.label}</a>
                 </li>
               ))}
-              <li>
-                <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
-              </li>
             </ul>
           </div>
         </div>

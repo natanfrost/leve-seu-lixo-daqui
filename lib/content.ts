@@ -5,9 +5,7 @@ export const SITE = {
   tagline:
     "Música, atitude coletiva e parcerias locais para manter as praias de Garopaba limpas.",
   eyebrow: "Movimento cultural & ambiental • Garopaba – SC",
-  // TODO: preencher com os contatos reais da campanha
-  contactEmail: "contato@exemplo.com.br",
-  contactWhatsapp: "5548999999999", // formato: 55 + DDD + número
+  contactWhatsapp: "554891087978", // formato: 55 + DDD + número
   instagram: "https://instagram.com/",
 };
 

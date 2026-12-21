@@ -48,20 +48,13 @@ export default function SponsorForm() {
     (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
       setData((prev) => ({ ...prev, [key]: e.target.value }));
 
-  const onEmail = (e: FormEvent) => {
-    e.preventDefault();
-    const subject = encodeURIComponent(`Adesão – Leve Seu Lixo Daqui – ${data.empresa}`);
-    const body = encodeURIComponent(buildMessage(data));
-    window.location.href = `mailto:${SITE.contactEmail}?subject=${subject}&body=${body}`;
-  };
-
   const onWhatsapp = () => {
     const text = encodeURIComponent(buildMessage(data));
     window.open(`https://wa.me/${SITE.contactWhatsapp}?text=${text}`, "_blank", "noopener");
   };
 
   return (
-    <form className="form-card" onSubmit={onEmail}>
+    <form className="form-card">
       <h3>Cadastro de adesão — empresas parceiras</h3>
       <p>Registre a participação da sua empresa como Patrocinadora ou Apoiadora da campanha.</p>
 
@@ -104,9 +97,6 @@ export default function SponsorForm() {
       </div>
 
       <div className="form-actions">
-        <button type="submit" className="btn btn-primary">
-          Enviar por e-mail
-        </button>
         <button type="button" className="btn btn-ghost" onClick={onWhatsapp}>
           Enviar por WhatsApp
         </button>
