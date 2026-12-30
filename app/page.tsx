@@ -4,7 +4,7 @@ import ImagePlaceholder from "@/components/ImagePlaceholder";
 import SponsorForm from "@/components/SponsorForm";
 import RevealSection from "@/components/RevealSection";
 import MusicPlayer from "@/components/MusicPlayer";
-import { EVENTS, SHIRT_ROWS, SITE, TIERS } from "@/lib/content";
+import { EVENTS, SHIRT_ROWS, SITE, SUPPORTERS, TIERS } from "@/lib/content";
 import SocialMidia from "@/components/SocialMidia";
 import { enableMusic } from "@/flags";
 
@@ -219,6 +219,23 @@ export default async function Home() {
             </div>
 
             <SponsorForm />
+
+            <div id="apoiadores" className="supporters">
+              <h3>Apoiadores</h3>
+              <p className="lead" style={{ maxWidth: 720 }}>
+                Empresas que já estão com a campanha Leve Seu Lixo Daqui.
+              </p>
+              <ul className="supporter-grid">
+                {SUPPORTERS.map((s) => (
+                  <li key={s.name} className="supporter-logo">
+                    <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`Visitar site de ${s.name}`}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={s.logo} alt={s.name} width={800} height={400} loading="lazy" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </RevealSection>
       </main>
