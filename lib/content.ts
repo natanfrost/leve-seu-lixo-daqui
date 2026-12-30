@@ -15,6 +15,15 @@ export const NAV = [
   { href: "#programacao", label: "Programação" },
   { href: "#camiseta", label: "Camiseta" },
   { href: "#apoie", label: "Apoie" },
+  { href: "#apoiadores", label: "Apoiadores" },
+];
+
+// Logos normalizados (800x400, fundo branco) em public/images/apoiadores.
+// Para incluir um novo apoiador, adicione o arquivo na mesma pasta e uma linha aqui.
+export const SUPPORTERS = [
+  { name: "JF Pratas – Fábrica & Atacado", logo: "/images/apoiadores/jf-pratas.png" },
+  { name: "Brazinco – Proteção e Resistência", logo: "/images/apoiadores/brazinco.png" },
+  { name: "GN – Born to Live", logo: "/images/apoiadores/gn-born-to-live.png" },
 ];
 
 export const EVENTS = [

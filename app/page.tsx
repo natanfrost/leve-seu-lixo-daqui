@@ -4,7 +4,7 @@ import ImagePlaceholder from "@/components/ImagePlaceholder";
 import SponsorForm from "@/components/SponsorForm";
 import RevealSection from "@/components/RevealSection";
 import MusicPlayer from "@/components/MusicPlayer";
-import { EVENTS, SHIRT_ROWS, SITE, TIERS } from "@/lib/content";
+import { EVENTS, SHIRT_ROWS, SITE, SUPPORTERS, TIERS } from "@/lib/content";
 import SocialMidia from "@/components/SocialMidia";
 import { enableMusic } from "@/flags";
 
@@ -216,6 +216,21 @@ export default async function Home() {
                   </ul>
                 </article>
               ))}
+            </div>
+
+            <div id="apoiadores" className="supporters">
+              <h3>Apoiadores</h3>
+              <p className="lead" style={{ maxWidth: 720 }}>
+                Empresas que já estão com a campanha Leve Seu Lixo Daqui.
+              </p>
+              <ul className="supporter-grid">
+                {SUPPORTERS.map((s) => (
+                  <li key={s.name} className="supporter-logo">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={s.logo} alt={s.name} width={800} height={400} loading="lazy" />
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <SponsorForm />
