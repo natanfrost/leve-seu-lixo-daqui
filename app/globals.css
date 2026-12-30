@@ -721,11 +721,11 @@ a {
 
 /* ---------- Apoiadores (logos) ---------- */
 .supporters {
-  margin: 56px 0 48px;
+  margin: 56px 0 0;
 }
 .supporters h3 {
-  font-size: 1.6rem;
-  margin: 0 0 6px;
+  font-size: clamp(1.8rem, 4vw, 2.25rem);
+  margin: 0 0 12px;
 }
 .supporter-grid {
   list-style: none;
@@ -737,10 +737,15 @@ a {
 }
 .supporter-logo {
   aspect-ratio: 2 / 1; /* todos os cartões com o mesmo tamanho */
-  background: #fff;
+  background: var(--paper-light);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
+}
+.supporter-logo a {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .supporter-logo img {
   display: block;
