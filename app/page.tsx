@@ -165,24 +165,7 @@ export default async function Home() {
         {/* 04 CAMISETA */}
         <RevealSection id="camiseta" className="section" direction="right">
           <div className="container split reverse">
-            <div>
-              <p className="eyebrow">
-                <span className="section-num">04</span> · Camiseta oficial da ação
-              </p>
-              <h2 className="section-title">Identidade vestida</h2>
-              <p>
-                As camisetas utilizadas pela equipe, voluntários e apoiadores carregam a identidade
-                visual completa da campanha na frente, nas costas e nas mangas.
-              </p>
-              <ul className="shirt-list">
-                {SHIRT_ROWS.map(([pos, desc]) => (
-                  <li key={pos}>
-                    <b>{pos}</b>
-                    <span>{desc}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+
             <ImagePlaceholder
               label="Mockup da camiseta"
               hint="Frente e costas. Layout ilustrativo"
@@ -220,6 +203,32 @@ export default async function Home() {
 
             <SponsorForm />
 
+            <div id="patrocinadores" className="patrocinadores">
+              <h3>Patrocinadores</h3>
+              <p className="lead" style={{ maxWidth: 720 }}>
+                Empresas que patrocinam a campanha Leve Seu Lixo Daqui.
+              </p>
+              <ul className="patrocinador-grid">
+                <li className="patrocinador-logo">
+                  <a
+                    href="https://www.instagram.com/mercadoencantada/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Visitar Instagram do Mercado Encantada"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/images/patrocinadores/mercado-encantada.png"
+                      alt="Mercado Encantada"
+                      width={800}
+                      height={400}
+                      loading="lazy"
+                    />
+                  </a>
+                </li>
+              </ul>
+            </div>
+
             <div id="apoiadores" className="supporters">
               <h3>Apoiadores</h3>
               <p className="lead" style={{ maxWidth: 720 }}>
@@ -228,10 +237,15 @@ export default async function Home() {
               <ul className="supporter-grid">
                 {SUPPORTERS.map((s) => (
                   <li key={s.name} className="supporter-logo">
-                    <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`Visitar site de ${s.name}`}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                    {s.url ? (
+                      <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`Visitar site de ${s.name}`}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={s.logo} alt={s.name} width={800} height={400} loading="lazy" />
+                      </a>
+                    ) : (
+                      // eslint-disable-next-line @next/next/no-img-element
                       <img src={s.logo} alt={s.name} width={800} height={400} loading="lazy" />
-                    </a>
+                    )}
                   </li>
                 ))}
               </ul>

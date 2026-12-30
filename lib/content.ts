@@ -15,6 +15,7 @@ export const NAV = [
   { href: "#programacao", label: "Programação" },
   { href: "#camiseta", label: "Camiseta" },
   { href: "#apoie", label: "Apoie" },
+  { href: "#patrocinadores", label: "Patrocinadores" },
   { href: "#apoiadores", label: "Apoiadores" },
 ];
 
@@ -27,6 +28,16 @@ export const SUPPORTERS = [
     url: "https://jfpratas.com.br",
   },
   {
+    name: "4x4 Kids Garopaba",
+    logo: "/images/patrocinadores/4x4kids.png",
+    url: "https://www.instagram.com/so_4x4kids_garopaba/",
+  },
+  {
+    name: "3D Estampas – Serigrafia, Sublimação e DTF",
+    logo: "/images/apoiadores/3d-estampas.png",
+    url: "https://www.instagram.com/3destampas/",
+  },
+  {
     name: "Brazinco – Proteção e Resistência",
     logo: "/images/apoiadores/brazinco.png",
     url: "https://www.protetorbrazinco.com.br/",
@@ -35,6 +46,11 @@ export const SUPPORTERS = [
     name: "GN – Born to Live",
     logo: "/images/apoiadores/gn-born-to-live.png",
     url: "https://borntolive.com.br",
+  },
+  {
+    name: "Na Lata Skate Food",
+    logo: "/images/apoiadores/na-lata.png",
+    url: "https://www.instagram.com/nalataskatefood/",
   },
 ];
 
